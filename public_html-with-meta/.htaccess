@@ -1,0 +1,46 @@
+Options -MultiViews
+RewriteEngine On
+
+# Redirect legacy WordPress and retired routes to their current pages.
+RewriteRule ^blog/?$ /resources/ [R=301,L]
+RewriteRule ^services/web-development/?$ /services/mobile-web/web-development/ [R=301,L]
+RewriteRule ^services/(mobile-app-development|flutter-development|android-development|ios-development)/?$ /services/mobile-web/mobile-development/ [R=301,L]
+RewriteRule ^services/(react-development|nextjs-development|laravel-development|nodejs-development)/?$ /services/mobile-web/web-development/ [R=301,L]
+RewriteRule ^services/(ai-development|ai-agent-development)/?$ /services/ai-ml-development-services/ [R=301,L]
+RewriteRule ^services/ai-chatbot-development/?$ /services/ai-ml-development-services/chatbot-services/ [R=301,L]
+RewriteRule ^services/voice-ai-solutions/?$ /services/ai-voicebot-connector/ [R=301,L]
+RewriteRule ^services/cloud-engineering/?$ /services/devops-consulting-services/ [R=301,L]
+RewriteRule ^services/ui-ux-design/?$ /services/mobile-web/ [R=301,L]
+RewriteRule ^services/software-consulting/?$ /voip-consulting/ [R=301,L]
+RewriteRule ^services/voip/?$ /services/voip-development/ [R=301,L]
+RewriteRule ^services/devops/?$ /services/devops-consulting-services/ [R=301,L]
+RewriteRule ^services/qa-testing/?$ /services/qa-testing-services/ [R=301,L]
+RewriteRule ^services/ai-ml-development-services/face-recognition-solution/?$ /services/ai-ml-development-services/ [R=301,L]
+RewriteRule ^services/?$ / [R=301,L]
+RewriteRule ^solutions/?$ /products/contact-center-solutions/ [R=301,L]
+RewriteRule ^industries/?$ /voip-solutions-for-real-estate/ [R=301,L]
+RewriteRule ^products/?$ /products/contact-center-solutions/ [R=301,L]
+RewriteRule ^itexpo-2025/?$ /about-us/ [R=301,L]
+RewriteRule ^industries/real-estate/?$ /voip-solutions-for-real-estate/ [R=301,L]
+RewriteRule ^industries/call-centers/?$ /voip-solutions-for-call-centers/ [R=301,L]
+RewriteRule ^industries/logistics/?$ /voip-solutions-for-logistics/ [R=301,L]
+RewriteRule ^industries/telecommunications/?$ /voip-solutions-for-telecom/ [R=301,L]
+RewriteRule ^industries/hospitality/?$ /voip-solutions-for-hotels/ [R=301,L]
+RewriteRule ^industries/education/?$ /voip-solutions-for-education/ [R=301,L]
+RewriteRule ^industries/travel/?$ /voip-solutions-for-travel-agencies/ [R=301,L]
+RewriteRule ^industries/healthcare/?$ /voip-solutions-for-healthcare/ [R=301,L]
+RewriteRule ^industries/finance/?$ /voip-solutions-for-fintech/ [R=301,L]
+RewriteRule ^industries/retail/?$ /voip-solutions-for-ecommerce/ [R=301,L]
+RewriteRule ^industries/insurance/?$ /voip-solutions-for-insurance/ [R=301,L]
+RewriteRule ^(careers|coming-soon|maintenance)/?$ /about-us/ [R=301,L]
+RewriteRule ^case-studies/?$ /resources/ [R=301,L]
+RewriteRule ^case-studies/.*$ /resources/ [R=301,L]
+RewriteRule ^technologies/?$ /voip-solution/ [R=301,L]
+RewriteRule ^technologies/(freeswitch|asterisk|kamailio|opensips)/?$ /services/voip/$1/ [R=301,L]
+RewriteRule ^technologies/.*$ /voip-solution/ [R=301,L]
+
+# Serve clean routes from the static export's directory/index.html structure.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^(.+?)/?$ $1/index.html [L]
