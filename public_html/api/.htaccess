@@ -1,0 +1,4 @@
+# Only the form endpoint is reachable; the sample config and libraries are not.
+<FilesMatch "^(?!consultation\.php$).*">
+    Require all denied
+</FilesMatch>

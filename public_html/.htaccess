@@ -1,6 +1,14 @@
 Options -MultiViews
 RewriteEngine On
 
+# One canonical host: send www.dialiqo.com to https://dialiqo.com in a single 301
+# (path and query string are preserved).
+RewriteCond %{HTTP_HOST} ^www\.dialiqo\.com$ [NC]
+RewriteRule ^(.*)$ https://dialiqo.com/$1 [R=301,L]
+
+# Website form endpoint (emails enquiries via PHP + Google SMTP).
+RewriteRule ^api/consultation/?$ api/consultation.php [L]
+
 # Redirect legacy WordPress and retired routes to their current pages.
 RewriteRule ^blog/?$ /resources/ [R=301,L]
 RewriteRule ^services/web-development/?$ /services/mobile-web/web-development/ [R=301,L]
