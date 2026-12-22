@@ -1,0 +1,193 @@
+{
+  "about-us": [
+    "Dialiqo engineering team working together in a bright open-plan office"
+  ],
+  "voip-development": [
+    "Developer at a multi-monitor workstation building VoIP software"
+  ],
+  "asterisk": [
+    "Laptop showing source code for an Asterisk PBX integration",
+    {
+      "file": "Asterisk_Section_2",
+      "width": 1200,
+      "height": 800,
+      "alt": "Asterisk custom PBX engine: custom phone systems, automated IVR menus, call management and routing, voicemail and messaging"
+    }
+  ],
+  "freeswitch-development": [
+    {
+      "file": "FS_Section_1",
+      "width": 1200,
+      "height": 900,
+      "alt": "FreeSWITCH development services architecture: HD call quality, IP PBX and call routing, multi-channel voice, video and messaging on a reliable 99.999% uptime platform"
+    },
+    {
+      "file": "FS_Section_2",
+      "width": 1200,
+      "height": 800,
+      "alt": "FreeSWITCH core platform with telephony and routing engine powering VoIP apps, contact center, unified communications and conferencing"
+    }
+  ],
+  "kamailio-development-services": [
+    "Close-up of a circuit board representing high-performance SIP routing",
+    {
+      "file": "Kamailio_Section_2",
+      "width": 1200,
+      "height": 800,
+      "alt": "Kamailio carrier-grade SIP server stack: global routing, security, database and protocol integration, VoIP functions and high scalability"
+    }
+  ],
+  "opensips": [
+    "Engineer reviewing OpenSIPS configuration code on a monitor",
+    {
+      "file": "OpenSIPS_Section_2",
+      "width": 1200,
+      "height": 800,
+      "alt": "OpenSIPS SIP proxy pipeline: high-CPS core, security and anti-fraud, SIP load balancing, multi-channel routing and custom architecture"
+    }
+  ],
+  "hire-asterisk-developers": [
+    "Asterisk developers collaborating with headphones and laptops",
+    "Smiling Asterisk developers collaborating around laptops"
+  ],
+  "hire-freeswitch-developers": [
+    "Two FreeSWITCH developers pair-programming at a laptop",
+    "FreeSWITCH engineering team in a planning session"
+  ],
+  "hire-kamailio-developers": [
+    "Overhead view of a remote engineering team working on laptops",
+    "Kamailio developers meeting with the client team"
+  ],
+  "hire-open-sips-developers": [
+    "Dedicated developers reviewing work together on a laptop",
+    "OpenSIPS developers planning a sprint on a sticky-note board"
+  ],
+  "hire-voip-developers": [
+    "VoIP engineer ready to join your team in a modern office",
+    "Two VoIP developers reviewing work on a laptop"
+  ],
+  "hire-webrtc-developers": [
+    "WebRTC development team planning features at a whiteboard",
+    "Developer mapping WebRTC user flows on a wireframe board"
+  ],
+  "contact-center-solutions": [
+    "Contact center agents working at computer workstations",
+    "Laptop and desk phone at a contact center workstation"
+  ],
+  "voip-billing-solution": [
+    "Customer tapping a card on a payment terminal for VoIP billing",
+    "Customer paying online by card on a laptop"
+  ],
+  "voip-consulting": [
+    "VoIP consultant discussing communication strategy in a meeting",
+    "VoIP consultants presenting a roadmap in a boardroom",
+    "VoIP consultant running a strategy workshop for a client team"
+  ],
+  "voip-migration": [
+    "Connected network nodes illustrating migration to cloud VoIP",
+    "Engineer configuring hardware during a VoIP migration",
+    "Handshake closing a VoIP migration agreement"
+  ],
+  "voip-solution": [
+    "Network patch panel with Ethernet cables in a telecom rack",
+    "Conference phone and laptop on a business desk",
+    "Smiling Dialiqo customer success manager"
+  ],
+  "class-4-softswitch-solution": [
+    "Streams of light representing high-volume carrier call routing",
+    "Streams of digital data representing wholesale carrier traffic"
+  ],
+  "class-5-softswitch-solutions": [
+    "Business user on a phone call while working on a laptop",
+    "Classic telephone representing subscriber calling features"
+  ],
+  "interactive-voice-response-solutions": [
+    "Caller selecting options on a smartphone for an IVR menu",
+    "Customer using a smartphone to reach a self-service IVR line"
+  ],
+  "mobile-virtual-network-operator-solution": [
+    "Smartphone home screen for a mobile virtual network operator",
+    "Several smartphones laid out for MVNO subscribers"
+  ],
+  "mvno-billing-solution": [
+    "Invoices, receipts and a calculator for MVNO billing",
+    "Plant growing from coins representing lower billing costs"
+  ],
+  "session-border-controller": [
+    "Padlock on an illuminated keyboard representing SIP security",
+    "Illuminated circuit pattern representing SBC traffic inspection"
+  ],
+  "unified-communications-solutions": [
+    "Team video conference on a laptop for unified communications",
+    "Laptop and smartphone used together for unified communications"
+  ],
+  "webrtc-solutions": [
+    "Professional on a browser-based WebRTC video call",
+    "User joining a browser-based session on a laptop"
+  ],
+  "voip-solutions-for-call-centers": [
+    "Call center agent speaking with a customer on the phone",
+    "Agents working at laptops in a busy call center"
+  ],
+  "voip-solutions-for-ecommerce": [
+    "Stacks of e-commerce parcels ready for shipping",
+    "Shopping bags representing online retail orders",
+    "Remote support agent working on a tablet laptop",
+    "Courier handing over an e-commerce delivery parcel"
+  ],
+  "voip-solutions-for-education": [
+    "University lecture hall with a projection screen",
+    "Books, an apple and alphabet blocks on a school desk",
+    "Laptop, notebook and coffee set up for online learning"
+  ],
+  "voip-solutions-for-enterprises": [
+    "Glass office towers of a large enterprise",
+    "Corporate office towers against a blue sky"
+  ],
+  "voip-solutions-for-fintech": [
+    "Fintech trading app showing crypto market prices",
+    "Candlestick trading chart on a dark screen"
+  ],
+  "voip-solutions-for-healthcare": [
+    "Doctor discussing results with a patient",
+    "Stethoscope resting on a hospital bed",
+    "Physician in a white coat at a healthcare facility",
+    "Clinic doctor taking a call on a smartphone"
+  ],
+  "voip-solutions-for-hotels": [
+    "Hotel resort pool lit up at dusk",
+    "Modern hotel suite lounge with soft lighting"
+  ],
+  "voip-solutions-for-insurance": [
+    "Father carrying his children, representing family insurance cover",
+    "Insurance agent signing a policy document"
+  ],
+  "voip-solutions-for-logistics": [
+    "Freight truck on a highway for logistics operations",
+    "Warehouse shelves stacked with cartons for last-mile delivery",
+    "Container ship being loaded at a freight port"
+  ],
+  "voip-solutions-for-real-estate": [
+    "Large family home with a front lawn for real estate listings",
+    "Modern home lit up at dusk",
+    "Bright furnished apartment managed by a property company"
+  ],
+  "voip-solutions-for-recruitment": [
+    "Recruiter interviewing a candidate at a laptop",
+    "Clipboard holding a resume next to a laptop",
+    "HR partners reviewing documents together at a desk"
+  ],
+  "voip-solutions-for-saas-companies": [
+    "SaaS product interface displayed on a desktop monitor",
+    "Laptop showing a SaaS analytics dashboard"
+  ],
+  "voip-solutions-for-telecom": [
+    "Glowing fiber optic strands carrying telecom traffic",
+    "Network router with status lights for telecom service"
+  ],
+  "voip-solutions-for-travel-agencies": [
+    "Traveler waiting at an airport gate as a plane takes off",
+    "Map, camera and travel guides laid out for trip planning",
+    "Passenger jet parked at an airport terminal"
+  ]
+}
