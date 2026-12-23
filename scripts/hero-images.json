@@ -6,9 +6,16 @@
     "Developer at a multi-monitor workstation building VoIP software"
   ],
   "asterisk": [
-    "Laptop showing source code for an Asterisk PBX integration",
+    {
+      "file": "AS_Section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Asterisk development services: IP PBX and VoIP gateway engine connecting TDM PBX, enterprise servers, conference servers and call center infrastructure"
+    },
     {
       "file": "Asterisk_Section_2",
+      "blend": true,
       "width": 1200,
       "height": 800,
       "alt": "Asterisk custom PBX engine: custom phone systems, automated IVR menus, call management and routing, voicemail and messaging"
@@ -17,30 +24,46 @@
   "freeswitch-development": [
     {
       "file": "FS_Section_1",
+      "blend": true,
       "width": 1200,
       "height": 900,
       "alt": "FreeSWITCH development services architecture: HD call quality, IP PBX and call routing, multi-channel voice, video and messaging on a reliable 99.999% uptime platform"
     },
     {
       "file": "FS_Section_2",
+      "blend": true,
       "width": 1200,
       "height": 800,
       "alt": "FreeSWITCH core platform with telephony and routing engine powering VoIP apps, contact center, unified communications and conferencing"
     }
   ],
   "kamailio-development-services": [
-    "Close-up of a circuit board representing high-performance SIP routing",
+    {
+      "file": "KM_Section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Kamailio development services: custom SIP proxy and SBC engine with high call volume scaling, Class 4 softswitch, ultra-low latency routing and HD voice quality"
+    },
     {
       "file": "Kamailio_Section_2",
+      "blend": true,
       "width": 1200,
       "height": 800,
       "alt": "Kamailio carrier-grade SIP server stack: global routing, security, database and protocol integration, VoIP functions and high scalability"
     }
   ],
   "opensips": [
-    "Engineer reviewing OpenSIPS configuration code on a monitor",
+    {
+      "file": "OP_Section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "OpenSIPS Class 4 softswitch and SBC orchestrating voice, video, instant messaging, SIP extensions, session border control and call routing"
+    },
     {
       "file": "OpenSIPS_Section_2",
+      "blend": true,
       "width": 1200,
       "height": 800,
       "alt": "OpenSIPS SIP proxy pipeline: high-CPS core, security and anti-fraud, SIP load balancing, multi-channel routing and custom architecture"
@@ -120,6 +143,38 @@
   "unified-communications-solutions": [
     "Team video conference on a laptop for unified communications",
     "Laptop and smartphone used together for unified communications"
+  ],
+  "mobile-development": [
+    {
+      "file": "mobapp_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Custom mobile app development for iOS, Android and Flutter, with VoIP calling and AI features"
+    },
+    {
+      "file": "mobapp_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "AI-enhanced mobile apps: predictive intelligence, real-time adaptive UX and intuitive interfaces for e-commerce, fintech, healthcare, logistics and customer support"
+    }
+  ],
+  "web-development": [
+    {
+      "file": "webdev_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Custom web development services shown on desktop, tablet and phone: AI-native web apps, SaaS platforms and real-time WebRTC video calling"
+    },
+    {
+      "file": "webdev_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Full-stack web development layers: frontend UI/UX, backend and API orchestration, data and cloud infrastructure, with CI/CD automation and offshore delivery"
+    }
   ],
   "webrtc-solutions": [
     "Professional on a browser-based WebRTC video call",

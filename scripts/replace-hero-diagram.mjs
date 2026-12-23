@@ -9,7 +9,10 @@
 //   order and use <key>, <key>-b, <key>-c, <key>-d, so no page shows the same photo twice.
 // - Static HTML: each card <div> is replaced by an <img>.
 // - Next.js export (public_html): the ServiceIllustration component in the JS chunk renders the same
-//   <img> (by render order) so hydration and client-side navigation don't bring the card back.
+//   <img> so hydration and client-side navigation don't bring the card back. Each page's React payload
+//   (inline in index.html, and index.txt for client-side navigation) names its image explicitly as
+//   slug "<original>#<key>#<slot>". Don't derive it from window.location: during client-side navigation
+//   Next renders the new page before the URL changes, so the previous page's images would show.
 // Idempotent: safe to re-run; already-inserted images are re-assigned to the right slot.
 import fs from "node:fs";
 import path from "node:path";
@@ -21,24 +24,28 @@ const SRC_DIR = path.join(ROOT, "assets-src/hero-images");
 const MARKER = "Carrier SIP Telephony Fabric";
 const CARD_OPEN = '<div class="p-6 rounded-3xl bg-slate-900 border border-slate-800 text-white relative overflow-hidden shadow-2xl">';
 const IMG_CLASS = "relative block w-full h-auto rounded-3xl border border-slate-800 shadow-2xl";
+// "blend": true in the map: transparent artwork shown without border, rounded corners or shadow.
+const BLEND_CLASS = "relative block w-full h-auto";
 const SIZES = "(min-width: 1024px) 600px, 100vw";
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const SUFFIX = ["", "-b", "-c", "-d"];
 // A slot is either an alt string (uses <key><suffix>-{1200,640}.webp at 3:2), or an object
 // { alt, file, width, height } for a custom image, e.g. { file: "FS_Section_1", width: 1200, height: 900 }.
+// null leaves that slot's original card in place.
 const slotInfo = (key, slot) => {
   const v = MAP[key][slot];
+  if (!v) return null;
   const o = typeof v === "string" ? { alt: v } : v;
-  return { alt: o.alt, file: o.file || key + SUFFIX[slot], width: o.width || 1200, height: o.height || 800 };
+  return { alt: o.alt, file: o.file || key + SUFFIX[slot], width: o.width || 1200, height: o.height || 800, blend: !!o.blend };
 };
 const RESOLVED = Object.fromEntries(Object.keys(MAP).map((k) => [k, MAP[k].map((_, i) => slotInfo(k, i))]));
 const imgHtml = (key, slot) => {
-  const { alt, file: f, width, height } = RESOLVED[key][slot];
+  const { alt, file: f, width, height, blend } = RESOLVED[key][slot];
   return `<img src="/images/hero/${f}-1200.webp" srcset="/images/hero/${f}-640.webp 640w, /images/hero/${f}-1200.webp 1200w" ` +
     `sizes="${SIZES}" alt="${esc(alt)}" width="${width}" height="${height}" decoding="async" ` +
     (slot ? 'loading="lazy" ' : 'fetchpriority="high" ') +
-    `class="${IMG_CLASS}" style="aspect-ratio:${width} / ${height};object-fit:cover">`;
+    `class="${blend ? BLEND_CLASS : IMG_CLASS}" style="aspect-ratio:${width} / ${height};object-fit:cover">`;
 };
 
 // [start, end) of the <div> element that opens at `start`, by counting nested divs.
@@ -97,6 +104,55 @@ function patchHtml(target) {
   return { pages, images, problems };
 }
 
+// Slot of each illustration slug, listed in payload text order. React moves some subtrees into separate rows
+// ("1a:[...]", referenced as "$L1a"), so text order can differ from page order; follow the references from row 0.
+function slotOrder(src, escaped) {
+  let t = src;
+  if (escaped) {
+    t = [...src.matchAll(/self\.__next_f\.push\(\[1,\s*"((?:[^"\\]|\\.)*)"\]\)/g)].map((m) => JSON.parse(`"${m[1]}"`)).join("");
+  }
+  // Row 0 can follow a raw text row directly, without a newline.
+  const starts = [...t.matchAll(/(?:^|\n)([0-9a-f]+):(?=[[{"I])|(?<=\])(0):(?=\{"P":)/g)];
+  const slugs = [...t.matchAll(/\["\$","\$L\w+",null,\{"slug":"/g)].map((m) => m.index);
+  const rows = new Map(starts.map((m, i) => [m[1] ?? m[2], [m.index, starts[i + 1]?.index ?? t.length]]));
+  const order = new Map(), seen = new Set();
+  (function visit(id) {
+    if (seen.has(id) || !rows.has(id)) return;
+    seen.add(id);
+    const [from, to] = rows.get(id);
+    for (const m of t.slice(from, to).matchAll(/\["\$","\$L\w+",null,\{"slug":"|"\$L?([0-9a-f]+)"/g)) {
+      if (m[1]) visit(m[1]);
+      else order.set(from + m.index, order.size);
+    }
+  })("0");
+  if (order.size !== slugs.length) throw new Error(`payload order: reached ${order.size} of ${slugs.length} illustrations`);
+  return slugs.map((i) => order.get(i));
+}
+
+// Tags every ServiceIllustration slug in the pages' React payloads with its image key and slot.
+function patchPayloads(target) {
+  // Quotes are escaped (\\") in index.html and plain in index.txt.
+  const SLUG = /(\["\$","\$L\w+",null,\{"slug":")([^"#]+)(?:#[^"]*)?(")/g;
+  const SLUG_ESC = /(\[\\"\$\\",\\"\$L\w+\\",null,\{\\"slug\\":\\")([^"#\\]+)(?:#[^"\\]*)?(\\")/g;
+  const problems = [];
+  let files = 0;
+  for (const html of walk(target)) {
+    const key = path.relative(target, path.dirname(html)).replace(/\\/g, "/").split("/").pop();
+    if (!MAP[key] || path.basename(html) !== "index.html") continue;
+    for (const [f, re] of [[html, SLUG_ESC], [html.replace(/html$/, "txt"), SLUG]]) {
+      if (!fs.existsSync(f)) continue;
+      const src = fs.readFileSync(f, "utf8");
+      if (!src.includes("ServiceIllustration")) continue;
+      const order = slotOrder(src, re === SLUG_ESC);
+      let n = 0;
+      const out = src.replace(re, (_, a, slug, b) => `${a}${slug}#${key}#${Math.min(order[n++], MAP[key].length - 1)}${b}`);
+      if (!n) problems.push(`${path.relative(target, f)}: no illustration slug found in payload`);
+      if (out !== src) { fs.writeFileSync(f, out); files++; }
+    }
+  }
+  return { files, problems };
+}
+
 function patchChunks(target) {
   const dir = path.join(target, "_next/static/chunks");
   if (!fs.existsSync(dir)) return 0;
@@ -104,16 +160,14 @@ function patchChunks(target) {
   // Earlier injected versions of this patch, removed before re-injecting.
   const OLD = /N=e=>\{let\{slug:s\}=e,t=s\.toLowerCase\(\),__dqHero=[\s\S]*?\/\*dq-end\*\/return |N=e=>\{let\{slug:s\}=e,t=s\.toLowerCase\(\),__dqHero=[\s\S]*?objectFit:"cover"\}\}\);return /;
   // Per page: [[file, alt, width, height], ...] in slot order.
-  const data = JSON.stringify(Object.fromEntries(Object.entries(RESOLVED).map(([k, v]) => [k, v.map((x) => [x.file, x.alt, x.width, x.height])])));
+  const data = JSON.stringify(Object.fromEntries(Object.entries(RESOLVED).map(([k, v]) => [k, v.map((x) => x && [x.file, x.alt, x.width, x.height, ...(x.blend ? [1] : [])])])));
   const inject =
     `N=e=>{let{slug:s}=e,t=s.toLowerCase(),__dqHero=${data};` +
-    `if("undefined"!=typeof window){let __k=window.location.pathname.replace(/\\/+$/,"").split("/").pop(),__a=__dqHero[__k];` +
-    `if(Object.prototype.hasOwnProperty.call(__dqHero,__k)){let __c=window.__dqHeroC||(window.__dqHeroC={p:"",i:0});` +
-    `if(__c.p!==window.location.pathname){__c.p=window.location.pathname;__c.i=0}` +
-    `let __j=__c.i++%__a.length,__x=__a[__j],__f="/images/hero/"+__x[0];` +
+    `let __p=s.split("#"),__a=__p.length===3&&Object.prototype.hasOwnProperty.call(__dqHero,__p[1])?__dqHero[__p[1]]:null,__j=+__p[2],__x=__a&&__a[__j];` +
+    `if(__x){let __f="/images/hero/"+__x[0];` +
     `return(0,l.jsx)("img",{src:__f+"-1200.webp",srcSet:__f+"-640.webp 640w, "+__f+"-1200.webp 1200w",sizes:${JSON.stringify(SIZES)},` +
     `alt:__x[1],width:__x[2],height:__x[3],decoding:"async",loading:__j?"lazy":void 0,fetchPriority:__j?void 0:"high",` +
-    `className:${JSON.stringify(IMG_CLASS)},style:{aspectRatio:__x[2]+" / "+__x[3],objectFit:"cover"}})}}/*dq-end*/return `;
+    `className:__x[4]?${JSON.stringify(BLEND_CLASS)}:${JSON.stringify(IMG_CLASS)},style:{aspectRatio:__x[2]+" / "+__x[3],objectFit:"cover"}})}/*dq-end*/return `;
   let n = 0;
   for (const f of fs.readdirSync(dir)) {
     if (!f.endsWith(".js")) continue;
@@ -137,5 +191,7 @@ for (const t of targets) {
   for (const f of fs.readdirSync(SRC_DIR)) fs.copyFileSync(path.join(SRC_DIR, f), path.join(out, f));
   const { pages, images, problems } = patchHtml(target);
   const chunks = patchChunks(target);
-  console.log(`${t}: ${pages} pages / ${images} images, ${chunks} JS chunk(s) patched` + (problems.length ? `\n  ! ${problems.join("\n  ! ")}` : ""));
+  const payloads = patchPayloads(target);
+  problems.push(...payloads.problems);
+  console.log(`${t}: ${pages} pages / ${images} images, ${chunks} JS chunk(s) patched, ${payloads.files} payload(s) tagged` + (problems.length ? `\n  ! ${problems.join("\n  ! ")}` : ""));
 }
