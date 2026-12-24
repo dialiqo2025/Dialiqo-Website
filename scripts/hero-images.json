@@ -3,7 +3,20 @@
     "Dialiqo engineering team working together in a bright open-plan office"
   ],
   "voip-development": [
-    "Developer at a multi-monitor workstation building VoIP software"
+    {
+      "file": "Voip_dev_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "On-demand VoIP software development: IVR and PBX engines, WebRTC gateway, SIP trunking and routing, voice AI integration"
+    },
+    {
+      "file": "Voip_dev_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Custom VoIP software development: crystal-clear voice quality, seamless connectivity, cost-effective communication and business scalability"
+    }
   ],
   "asterisk": [
     {
@@ -395,6 +408,22 @@
       "width": 1200,
       "height": 900,
       "alt": "IT staff augmentation: on-demand developers, DevOps, QA, cloud and mobile engineers with flexible scaling and fast onboarding"
+    }
+  ],
+  "mobile-web": [
+    {
+      "file": "Mobweb_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Web, iOS and Android app development: web application, native mobile apps, cross-platform code and scalable cloud delivery"
+    },
+    {
+      "file": "Mobweb_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 675,
+      "alt": "Web and mobile app development: responsive web app and mobile app connected to API, database and deployment building blocks"
     }
   ]
 }
