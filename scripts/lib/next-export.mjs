@@ -57,7 +57,8 @@ export function serializeFlight(rows) {
     .join("");
 }
 
-const PUSH_RE = /<script>self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)<\/script>/g;
+// Some pages were rewritten with a space after the comma (`[1, "...`); accept both.
+const PUSH_RE = /<script>self\.__next_f\.push\(\[1,\s*("(?:[^"\\]|\\.)*")\]\)<\/script>/g;
 const scriptEsc = (s) =>
   JSON.stringify(s).replace(/[<>&\u2028\u2029]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
 
@@ -87,7 +88,10 @@ export class Site {
           const html = fs.readFileSync(p, "utf8");
           const hasTxt = !!txtFile && fs.existsSync(txtFile);
           const inline = [...html.matchAll(PUSH_RE)].map((m) => JSON.parse(m[1])).join("");
-          const txt = hasTxt ? fs.readFileSync(txtFile, "utf8") : inline || null;
+          let txt = hasTxt ? fs.readFileSync(txtFile, "utf8") : inline || null;
+          // Windows checkouts with core.autocrlf turn index.txt into CRLF; the repo (and the
+          // inline payload) use LF, so treat a CRLF-only difference as identical.
+          if (hasTxt && inline !== txt && txt.replace(/\r\n/g, "\n") === inline) txt = inline;
           if (hasTxt && inline !== txt) throw new Error(`${route}: inline flight differs from index.txt`);
           this.pages.set(route, {
             dir: d,
