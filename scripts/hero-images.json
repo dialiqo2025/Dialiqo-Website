@@ -70,28 +70,100 @@
     }
   ],
   "hire-asterisk-developers": [
-    "Asterisk developers collaborating with headphones and laptops",
-    "Smiling Asterisk developers collaborating around laptops"
+    {
+      "file": "Hire_as_dev_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Hire Asterisk developers: global talent map with engineer profiles for dialplans, ARI, AGI and AMI APIs"
+    },
+    {
+      "file": "Hire_as_dev_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Asterisk developers: dialplan configuration, AGI scripting, SIP trunking and system performance"
+    }
   ],
   "hire-freeswitch-developers": [
-    "Two FreeSWITCH developers pair-programming at a laptop",
-    "FreeSWITCH engineering team in a planning session"
+    {
+      "file": "Hire_fs_dev_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Hire FreeSWITCH developers: senior developer profile with custom PBX, IVR, dialplan and voice AI skills"
+    },
+    {
+      "file": "Hire_fs_dev_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "FreeSWITCH developers: dialplan engine, event socket interface, switching core and incident response"
+    }
   ],
   "hire-kamailio-developers": [
-    "Overhead view of a remote engineering team working on laptops",
-    "Kamailio developers meeting with the client team"
+    {
+      "file": "Hire_km_dev_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Hire Kamailio developers: candidate vetting, SIP code test and matching with your sprint team"
+    },
+    {
+      "file": "Hire_km_dev_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Kamailio developers: SIP routing logic, high-availability clustering, security hardening and stability under load"
+    }
   ],
   "hire-open-sips-developers": [
-    "Dedicated developers reviewing work together on a laptop",
-    "OpenSIPS developers planning a sprint on a sticky-note board"
+    {
+      "file": "Hire_os_dev_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Hire OpenSIPS developers: senior developer profile with SBC, softswitch and carrier SIP routing expertise"
+    },
+    {
+      "file": "Hire_os_dev_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "OpenSIPS developers: SIP proxy routing scripts, peak load management, failover and live traffic monitoring"
+    }
   ],
   "hire-voip-developers": [
-    "VoIP engineer ready to join your team in a modern office",
-    "Two VoIP developers reviewing work on a laptop"
+    {
+      "file": "Hire_voip_dev_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Hire VoIP developers: engineering talent bench with a lead VoIP architect, systems developer and full-stack specialist"
+    },
+    {
+      "file": "Hire_voip_dev_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "VoIP developers: telecom protocols, cloud telephony stack, load testing and call audio quality"
+    }
   ],
   "hire-webrtc-developers": [
-    "WebRTC development team planning features at a whiteboard",
-    "Developer mapping WebRTC user flows on a wireframe board"
+    {
+      "file": "Hire_webrtc_dev_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Hire WebRTC developers: vetted senior developer profile, browser video calling and skills assessment"
+    },
+    {
+      "file": "Hire_webrtc_dev_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "WebRTC developers: real-time video streaming, NAT traversal, signaling and cross-browser consistency"
+    }
   ],
   "contact-center-solutions": [
     "Contact center agents working at computer workstations",
@@ -244,5 +316,85 @@
     "Traveler waiting at an airport gate as a plane takes off",
     "Map, camera and travel guides laid out for trip planning",
     "Passenger jet parked at an airport terminal"
+  ],
+  "voip-testing-services": [
+    {
+      "file": "Voip_testing_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "VoIP testing pipeline: SIP load testing, voice AI QA, MOS call quality assessment and carrier network validation"
+    },
+    {
+      "file": "Voip_testing_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "VoIP testing dashboard: call quality MOS score, latency, jitter and packet loss checks across phones, headsets and cloud calling"
+    }
+  ],
+  "qa-automation": [
+    {
+      "file": "QA_auto_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "QA automation pipeline: test runner, web automation, mobile test farm, WebRTC QA, AI software testing and 24/7 monitoring"
+    },
+    {
+      "file": "QA_auto_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "QA automation on a laptop: automated test scripts, CI/CD flow, bug detection and testing metrics"
+    }
+  ],
+  "api-testing-services": [
+    {
+      "file": "Api_testing_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "API testing workflow: client requests through an API gateway to functional, integration, load and security tests"
+    },
+    {
+      "file": "Api_testing_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "API integration testing results: response time, fast execution, reliability and verified, bug-free responses"
+    }
+  ],
+  "devops-consulting-services": [
+    {
+      "file": "Devops_services_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Kubernetes and GitOps infrastructure: CI/CD pipelines, infrastructure as code, auto-scaling, cloud and edge nodes"
+    },
+    {
+      "file": "Devops_services_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "DevOps practice: monitoring and observability, CI/CD pipeline, fast deployment, infrastructure automation and Dev and Ops collaboration"
+    }
+  ],
+  "staff-augmentation": [
+    {
+      "file": "Staff_aug_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "On-demand staff augmentation: senior SIP engineers, WebRTC architects and voice AI talent plugging into a sprint board"
+    },
+    {
+      "file": "Staff_aug_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "IT staff augmentation: on-demand developers, DevOps, QA, cloud and mobile engineers with flexible scaling and fast onboarding"
+    }
   ]
 }
