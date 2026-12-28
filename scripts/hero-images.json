@@ -179,27 +179,105 @@
     }
   ],
   "contact-center-solutions": [
-    "Contact center agents working at computer workstations",
-    "Laptop and desk phone at a contact center workstation"
+    {
+      "file": "CC_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Omnichannel contact center dashboard: live call with AI co-pilot, real-time sentiment, smart routing and performance analytics"
+    },
+    {
+      "file": "CC_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Unified agent workspace with voice, video, live chat, email and messaging on a VoIP cloud network"
+    }
   ],
   "voip-billing-solution": [
-    "Customer tapping a card on a payment terminal for VoIP billing",
-    "Customer paying online by card on a laptop"
+    {
+      "file": "Voip_billing_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "VoIP billing console: carrier billings, automated invoices, real-time call detail records, fraud detection and carrier tariffs"
+    },
+    {
+      "file": "Voip_billing_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Cloud billing engine with live call tracking, automated invoicing, carrier rate engine and customizable reporting"
+    }
   ],
   "voip-consulting": [
-    "VoIP consultant discussing communication strategy in a meeting",
-    "VoIP consultants presenting a roadmap in a boardroom",
-    "VoIP consultant running a strategy workshop for a client team"
+    {
+      "file": "Voip_consulting_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "VoIP consultants reviewing infrastructure assessment, cloud telephony architecture, security and a strategic roadmap"
+    },
+    {
+      "file": "Voip_consulting_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "VoIP consulting presentation: strategic planning, cost management, technology choice, scalability and security compliance"
+    },
+    {
+      "file": "Voip_consulting_section_3",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "VoIP consultants presenting expert specialists, tailored solutions, full cycle services and latest technologies to clients"
+    }
   ],
   "voip-migration": [
-    "Connected network nodes illustrating migration to cloud VoIP",
-    "Engineer configuring hardware during a VoIP migration",
-    "Handshake closing a VoIP migration agreement"
+    {
+      "file": "Voip_migration_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Migration from an on-premise PBX and desk phone to SIP and cloud PBX across laptop, mobile and desktop"
+    },
+    {
+      "file": "Voip_migration_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "VoIP migration operations: secure migration, optimized performance, cost reduction, future scalability and data protection"
+    },
+    {
+      "file": "Voip_migration_section_3",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "VoIP migration specialists reviewing telecom architecture, end-to-end deployment and testing, and minimal downtime"
+    }
   ],
   "voip-solution": [
-    "Network patch panel with Ethernet cables in a telecom rack",
-    "Conference phone and laptop on a business desk",
-    "Smiling Dialiqo customer success manager"
+    {
+      "file": "Voip_solution_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "VoIP platform dashboard with live calls, call routing, SIP trunking and latency monitoring across desktop, laptop and mobile"
+    },
+    {
+      "file": "Voip_solution_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Business user on a VoIP call with international reach, IVR call routing, call recording and live communication analytics"
+    },
+    {
+      "file": "Voip_solution_section_3",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Dialiqo VoIP team planning a cloud communication network around an interactive table in an operations center"
+    }
   ],
   "class-4-softswitch-solution": [
     "Streams of light representing high-volume carrier call routing",
@@ -424,6 +502,70 @@
       "width": 1200,
       "height": 675,
       "alt": "Web and mobile app development: responsive web app and mobile app connected to API, database and deployment building blocks"
+    }
+  ],
+  "ai-ml-development-services": [
+    {
+      "file": "Aiml_dev_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "AI and ML development: AI agent with real-time execution, voice bot, custom machine learning and grounded AI"
+    },
+    {
+      "file": "Aiml_dev_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "AI-ML development company: predictive machine learning models, automation and operations, decision intelligence and custom AI-ML development"
+    }
+  ],
+  "sentiment-analysis": [
+    {
+      "file": "Sentiment_analysis_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "AI sentiment analysis dashboard: live voice and chat interaction, emotion analytics radar and real-time voice analytics"
+    },
+    {
+      "file": "Sentiment_analysis_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "How sentiment analysis works: customer feedback decoded by NLP context and tone analysis with multi-source emotion detection"
+    }
+  ],
+  "chatbot-services": [
+    {
+      "file": "Ai_voicebot_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "AI agent robot answering customers with a knowledge base, routing to an expert team and tracking satisfaction and sales growth"
+    },
+    {
+      "file": "Ai_voicebot_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Customer intelligence and natural language understanding: customer sentiment, intent, language analysis and strategic insights"
+    }
+  ],
+  "ai-voicebot-connector": [
+    {
+      "file": "Ai_vb_connector_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 1600,
+      "alt": "Voice AI, VoIP and call center automation: active voice call, speech-to-speech engine, VoIP and SIP telephony gateway and live call center analytics"
+    },
+    {
+      "file": "Ai_vb_connector_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "AI voicebot connector: human-like voice AI, seamless CRM and telecom integrations, enterprise-grade security and real-time analytics"
     }
   ]
 }
