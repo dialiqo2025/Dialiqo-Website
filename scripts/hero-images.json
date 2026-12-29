@@ -280,32 +280,116 @@
     }
   ],
   "class-4-softswitch-solution": [
-    "Streams of light representing high-volume carrier call routing",
-    "Streams of digital data representing wholesale carrier traffic"
+    {
+      "file": "Class4_softswitch_sol_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Class 4 wholesale switch with least cost routing, traffic control and multi-network interconnect"
+    },
+    {
+      "file": "Class4_softswitch_sol_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Class 4 softswitch core moving wholesale voice traffic with smart routing and least congestion paths"
+    }
   ],
   "class-5-softswitch-solutions": [
-    "Business user on a phone call while working on a laptop",
-    "Classic telephone representing subscriber calling features"
+    {
+      "file": "Class5_softswitch_sol_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Class 5 softswitch engine connecting multi-tenant hosted PBX, call management, billing and hosted PBX services"
+    },
+    {
+      "file": "Class5_softswitch_sol_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Class 5 softswitch features: smart call routing, in-call features, secure access and real-time billing"
+    }
   ],
   "interactive-voice-response-solutions": [
-    "Caller selecting options on a smartphone for an IVR menu",
-    "Customer using a smartphone to reach a self-service IVR line"
+    {
+      "file": "Ivr_sol_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "AI IVR assistant on a smartphone: inbound call routing, natural language voice prompts and speech recognition"
+    },
+    {
+      "file": "Ivr_sol_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "How an IVR works: inbound call, voice and keypad input, then AI voice routing to self-service, support, sales or a live agent"
+    }
   ],
   "mobile-virtual-network-operator-solution": [
-    "Smartphone home screen for a mobile virtual network operator",
-    "Several smartphones laid out for MVNO subscribers"
+    {
+      "file": "MVNO_sol_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 675,
+      "alt": "Cloud-based MVNO platform linking mobile towers, subscriber phones and management dashboards"
+    },
+    {
+      "file": "MVNO_sol_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 675,
+      "alt": "Cloud-based MVNO network connecting cell towers, phones, routers and analytics dashboards"
+    }
   ],
   "mvno-billing-solution": [
-    "Invoices, receipts and a calculator for MVNO billing",
-    "Plant growing from coins representing lower billing costs"
+    {
+      "file": "MVNO_billing_sol_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "MVNO billing platform with a real-time charging engine, convergent BSS/OSS, network integration and revenue analytics"
+    },
+    {
+      "file": "MVNO_billing_sol_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 1600,
+      "alt": "MVNO billing software features: automated billing engine, real-time usage monitoring, customizable pricing plans and integrations"
+    }
   ],
   "session-border-controller": [
-    "Padlock on an illuminated keyboard representing SIP security",
-    "Illuminated circuit pattern representing SBC traffic inspection"
+    {
+      "file": "SBC_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Session border controller security: shield and lock protecting voice, video and messaging traffic between networks"
+    },
+    {
+      "file": "SBC_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 675,
+      "alt": "How a session border controller works: SIP and media traffic inspected, encrypted and transcoded inside a protected network edge"
+    }
   ],
   "unified-communications-solutions": [
-    "Team video conference on a laptop for unified communications",
-    "Laptop and smartphone used together for unified communications"
+    {
+      "file": "UC_sol_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Unified communications platform connecting video meetings, voice calls, team chat, documents and calendars"
+    },
+    {
+      "file": "UC_sol_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Unified communications workspace with video, calling, messaging, file sharing and AI assistance across devices"
+    }
   ],
   "mobile-development": [
     {
@@ -340,8 +424,20 @@
     }
   ],
   "webrtc-solutions": [
-    "Professional on a browser-based WebRTC video call",
-    "User joining a browser-based session on a laptop"
+    {
+      "file": "Webrtc_sol_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Browser-based WebRTC calling: voice, video, chat and data with a SIP softphone on laptop, tablet and phone"
+    },
+    {
+      "file": "Webrtc_sol_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "WebRTC solutions connecting people worldwide with secure video calls, voice, messaging, file and screen sharing"
+    }
   ],
   "voip-solutions-for-call-centers": [
     "Call center agent speaking with a customer on the phone",
