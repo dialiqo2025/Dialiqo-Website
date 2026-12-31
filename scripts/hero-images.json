@@ -469,8 +469,20 @@
     "Clinic doctor taking a call on a smartphone"
   ],
   "voip-solutions-for-hotels": [
-    "Hotel resort pool lit up at dusk",
-    "Modern hotel suite lounge with soft lighting"
+    {
+      "file": "Hotel_section_1",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Hotel receptionist with a headset using a VoIP desk phone at the front desk while guests check in"
+    },
+    {
+      "file": "Hotel_section_2",
+      "blend": true,
+      "width": 1200,
+      "height": 900,
+      "alt": "Traditional PBX compared with modern cloud hotel VoIP: hardware and maintenance costs versus predictable per-room pricing"
+    }
   ],
   "voip-solutions-for-insurance": [
     "Father carrying his children, representing family insurance cover",
