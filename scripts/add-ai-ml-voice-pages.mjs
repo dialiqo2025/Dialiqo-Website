@@ -247,13 +247,13 @@ s.save();
 // ------------------------------------------------------------------ sitemap
 const smFile = path.join(ROOT, "sitemap.xml");
 let sm = fs.readFileSync(smFile, "utf8");
-const anchor = `<loc>${ORIGIN}${BASE}/chatbot-services</loc>`;
+const anchor = `<loc>${ORIGIN}${BASE}/chatbot-services/</loc>`;
 const at = sm.indexOf(anchor);
 if (at === -1) throw new Error("sitemap: chatbot entry not found");
 const end = sm.indexOf("</url>", at) + "</url>".length;
 const now = new Date().toISOString();
 const entries = PAGES.map(
-  (p) => `\n<url>\n<loc>${ORIGIN}${BASE}/${p.slug}</loc>\n<lastmod>${now}</lastmod>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>`
+  (p) => `\n<url>\n<loc>${ORIGIN}${BASE}/${p.slug}/</loc>\n<lastmod>${now}</lastmod>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>`
 ).join("");
 sm = sm.slice(0, end) + entries + sm.slice(end);
 fs.writeFileSync(smFile, sm);
